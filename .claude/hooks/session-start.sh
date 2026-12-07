@@ -16,3 +16,9 @@ fi
 if ! command -v yt-dlp >/dev/null; then
   python3 -m pip install -U yt-dlp
 fi
+
+# faster-whisper: transcribes videos that have no subtitles (most Instagram reels).
+# The Whisper model itself downloads the first time the skill uses it, not here.
+if ! python3 -c "import faster_whisper" >/dev/null 2>&1; then
+  python3 -m pip install -U faster-whisper
+fi
