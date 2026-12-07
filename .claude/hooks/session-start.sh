@@ -19,6 +19,7 @@ fi
 
 # faster-whisper: transcribes videos that have no subtitles (most Instagram reels).
 # The Whisper model itself downloads the first time the skill uses it, not here.
-if ! python3 -c "import faster_whisper" >/dev/null 2>&1; then
-  python3 -m pip install -U faster-whisper
+# PyAV 16+ breaks faster-whisper 1.2.x (open() got an unexpected keyword 'metadata_errors'), so keep av below 16.
+if ! python3 -c "import faster_whisper, av, sys; sys.exit(int(av.__version__.split('.')[0]) >= 16)" >/dev/null 2>&1; then
+  python3 -m pip install -U faster-whisper "av<16"
 fi
